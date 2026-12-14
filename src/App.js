@@ -46,13 +46,13 @@ Keep it encouraging and easy to understand.`,
       const data = await res.json();
 
       if (!res.ok) {
-        setError(data?.error?.message || "Something went wrong. Check your API key.");
+        const apiError = Array.isArray(data) ? data[0]?.error?.message : data?.error?.message; setError(apiError || (!API_KEY ? "Missing REACT_APP_GEMINI_API_KEY in Vercel." : "Something went wrong."));
         return;
       }
 
       setResponse(data.choices[0].message.content);
     } catch (err) {
-      setError("Network error — make sure your Gemini API key is set in .env");
+      setError("Network error â€” make sure your Gemini API key is set in .env");
     } finally {
       setLoading(false);
     }
@@ -78,7 +78,7 @@ Keep it encouraging and easy to understand.`,
         AI Doubt Solver
       </h1>
       <p style={{ color: "#666", marginBottom: 24 }}>
-        Ask any question — get a simple explanation + practice problem
+        Ask any question â€” get a simple explanation + practice problem
       </p>
 
       <textarea
