@@ -1,6 +1,6 @@
-import { useState } from "react";
+﻿import { useState } from "react";
 
-const API_KEY = process.env.REACT_APP_ANTHROPIC_KEY;
+const API_KEY = process.env.REACT_APP_GEMINI_API_KEY;
 
 export default function App() {
   const [question, setQuestion] = useState("");
@@ -15,14 +15,14 @@ export default function App() {
     setError(null);
 
     try {
-      const res = await fetch("https://api.groq.com/openai/v1/chat/completions", {
+      const res = await fetch("https://generativelanguage.googleapis.com/v1beta/openai/chat/completions", {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
           "Authorization": `Bearer ${API_KEY}`,
         },
         body: JSON.stringify({
-          model: "llama-3.3-70b-versatile",
+          model: "gemini-2.5-flash",
           max_tokens: 800,
           messages: [
             {
@@ -52,7 +52,7 @@ Keep it encouraging and easy to understand.`,
 
       setResponse(data.choices[0].message.content);
     } catch (err) {
-      setError("Network error — make sure your Groq API key is set in .env");
+      setError("Network error — make sure your Gemini API key is set in .env");
     } finally {
       setLoading(false);
     }
