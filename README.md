@@ -139,9 +139,3 @@ This project is licensed under the MIT License.
 * GitHub: https://github.com/Sinnoppssyy
 
 ---
-
-## ⭐ Support
-
-If you like this project, give it a ⭐ on GitHub!
-
----
